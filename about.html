@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="./images/WhatsApp Image 2026-06-14 at 7.05.30 PM.jpeg"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <title>جمعية خير مصر للتنمية الشاملة</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap");
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #2688a7;
+        padding: 0;
+        margin: 0;
+      }
+      nav {
+        position: fixed;
+        right: 0;
+        top: 10px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        z-index: 90;
+      }
+      .nav-content {
+        display: flex;
+        direction: ltr;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background-color: white;
+        width: 95%;
+        height: 70px;
+        margin: auto;
+        border-radius: 30px;
+      }
+      .nav-content ul {
+        display: flex;
+        gap: 2.3vw;
+        font-size: 1.5vw;
+        list-style-type: none;
+        padding: 6px;
+      }
+      .nav-content ul li a {
+        color: #2688a7;
+        font-weight: 900;
+        display: block;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .nav-content ul li a:hover {
+        color: #000000;
+      }
+      .nav-content .image {
+        width: 42px;
+        height: 42px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 14px 36px rgba(0, 205, 206, 0.22);
+      }
+      .nav-content .image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .img-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.2vw;
+        font-weight: 600;
+      }
+      .nav-content .img-logo .title {
+        color: #2688a7;
+      }
+      header .nav-content .toggle-menu {
+        color: black;
+        font-size: 22px;
+        cursor: pointer;
+      }
+      @media (min-width: 768px) {
+        header nav .toggle-menu {
+          display: none;
+        }
+      }
+      header nav ul {
+        display: flex;
+      }
+      #about {
+        height: 100vh;
+        scroll-margin-top: 80px;
+      }
+      #about p {
+        position: relative;
+      }
+      #about p::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #2688a7;
+        animation: showRight 5s ease forwards;
+        animation-delay: 0.5s;
+      }
+      @keyframes showRight {
+        100% {
+          width: 0;
+        }
+      }
+      .container {
+        width: 90%;
+        margin: auto;
+      }
+      #about .container {
+        padding-top: 50px;
+      }
+      .container h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: white;
+      }
+      #about .container p {
+        direction: rtl;
+        font-size: 2rem;
+        line-height: 2.5;
+        color: white;
+      }
+
+      #services {
+        min-height: 100vh;
+        scroll-margin-top: 80px;
+      }
+      .mvpfi-values-grid {
+        display: grid;
+        direction: rtl;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        width: 100%;
+      }
+      .partners-values-grid {
+        display: grid;
+        direction: rtl;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 2fr));
+        gap: 24px;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .projects-values-grid {
+        display: grid;
+        direction: rtl;
+        grid-template-columns: repeat(auto-fit, minmax(333px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      /* تصميم الكارت الافتراضي */
+      .mvpfi-card {
+        background: linear-gradient(135deg, #68858e, #2d9dbf 52%, #68858e);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: right;
+        transition: all 0.3s ease;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        position: relative;
+        overflow: hidden;
+      }
+      .project-card {
+        background-color: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: right;
+        transition: all 0.3s ease;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        position: relative;
+        overflow: hidden;
+      }
+      .project-card img:hover {
+        transform: scale(1.05);
+        transition: transform 0.3s ease;
+      }
+
+      /* تأثير الماوس عند الوقوف على الكارت (Hover) */
+      .project-card:hover,
+      .mvpfi-card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+          0 20px 25px 20px rgba(255, 255, 255, 0.1),
+          0 10px 10px 20px rgba(255, 255, 255, 0.04);
+        border-color: #000000; /* تغيير لون الحدود إلى الأزرق عند التفاعل */
+      }
+
+      .partner-card {
+        background-color: white;
+        border: 1px solid #2688a7;
+        border-radius: 50%;
+        width: 200px;
+        height: 200px;
+        text-align: right;
+        transition: all 0.3s ease;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .partner-card img:hover {
+        transform: rotateY(360deg);
+        transition: transform 4s ease;
+      }
+
+      /* تأثير الماوس عند الوقوف على الكارت (Hover) */
+      .partner-card:hover {
+        transform: translateY(-5px);
+        border-color: #000000; /* تغيير لون الحدود إلى الأزرق عند التفاعل */
+      }
+
+      /* تصميم الأيقونات */
+      .mvpfi-card-icon {
+        font-size: 28px;
+        background-color: white;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      /* تغيير لون الأيقونة عند الوقوف على الكارت */
+      .mvpfi-card:hover .mvpfi-card-icon {
+        transform: scale(1.05);
+        background-color: #006bf2;
+        color: white;
+      }
+
+      /* تصميم العناوين داخل الكروت */
+      .mvpfi-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 12px 0;
+      }
+
+      /* تصميم النصوص الوصفية */
+      .mvpfi-card p {
+        font-size: 20px;
+        line-height: 1.6;
+        color: white;
+        margin: 0;
+      }
+      .brand {
+        position: fixed;
+        left: 3.8vw;
+        bottom: 3.4vh;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #d8eaed;
+        font-weight: 900;
+        font-size: bold 1.4vw;
+        z-index: 90;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 15px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--teal), var(--cyan));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 900;
+        box-shadow: 0 14px 36px rgba(0, 205, 206, 0.22);
+      }
+      .footer {
+        background-color: #10252b;
+        color: white;
+        padding: 10px 0;
+        margin-top: 50px;
+        text-align: center;
+        font-size: 18px;
+        width: 100%;
+      }
+
+      .footer span {
+        font-weight: bold;
+        color: #2688a7;
+      }
+      #contact,#partners {
+        scroll-margin-top: 80px;
+        margin-top: 200px;
+      }
+
+      #projects {
+        scroll-margin-top: 80px;
+      }
+      .projects-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .social {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 40px;
+      }
+      @media (max-width: 767px) {
+        .social {
+          flex-direction: column;
+        }
+      }
+      .whatsapp-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px; /* المسافة بين الأيقونة والنص */
+        background-color: #25d366; /* لون الواتساب الرسمي */
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 50px; /* زوايا دائرية بالكامل ليصبح كالـ Capsule */
+        font-family: "Cairo", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+        transition: all 0.3s ease;
+        direction: rtl; /* لترتيب الأيقونة والنص باللغة العربية */
+      }
+
+      /* تأثير عند تمرير الماوس */
+      .whatsapp-btn:hover {
+        background-color: #20ba5a; /* لون أغمق قليلاً عند الوقوف عليه */
+        transform: translateY(-3px); /* يرتفع قليلاً للأعلى */
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+      }
+
+      /* تكبير حجم أيقونة الواتساب قليلاً */
+      .whatsapp-btn i {
+        font-size: 22px;
+      }
+      .gmail-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background-color: #ea4335; /* لون جوجل وجيميل الأحمر الرسمي */
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-family: "Cairo", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(234, 67, 53, 0.4);
+        transition: all 0.3s ease;
+        direction: rtl;
+      }
+
+      /* تأثير عند تمرير الماوس */
+      .gmail-btn:hover {
+        background-color: #d63629; /* لون أغمق قليلاً */
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(234, 67, 53, 0.6);
+      }
+
+      .gmail-btn i {
+        font-size: 20px;
+      }
+      .facebook-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background-color: #0084ff; /* لون ماسينجر الأزرق الرسمي */
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-family: "Cairo", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(0, 132, 255, 0.4);
+        transition: all 0.3s ease;
+        direction: rtl;
+      }
+
+      /* تأثير عند تمرير الماوس */
+      .facebook-btn:hover {
+        background-color: #006bf2; /* لون أغمق قليلاً عند الوقوف عليه */
+        transform: translateY(-3px); /* يرتفع للأعلى قليلاً */
+        box-shadow: 0 6px 20px rgba(0, 132, 255, 0.6);
+      }
+
+      .facebook-btn i {
+        font-size: 22px; /* حجم الأيقونة */
+      }
+      .phone-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background-color: #007bff; /* لون أزرق احترافي للاتصال، يمكنك تغييره لأي لون يناسب هويتك */
+        color: #ffffff;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-family: "Cairo", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.4);
+        transition: all 0.3s ease;
+        direction: rtl;
+      }
+
+      /* تأثير عند تمرير الماوس */
+      .phone-btn:hover {
+        background-color: #0056b3; /* لون أغمق قليلاً عند الوقوف عليه */
+        transform: translateY(-3px); /* يرتفع للأعلى قليلاً */
+        box-shadow: 0 6px 20px rgba(0, 123, 255, 0.6);
+      }
+
+      .phone-btn i {
+        font-size: 18px; /* حجم الأيقونة */
+        /* قلب الأيقونة لتبدو مناسبة للاتجاه العربي */
+        transform: scaleX(-1);
+      }
+
+      @media (max-width: 767px) {
+        .nav-content {
+          width: 80%;
+        }
+        .nav-content .img-logo .title {
+          font-size: 0.8rem;
+        }
+        header .nav-content ul {
+          display: none;
+        }
+        header .nav-content .nav-links.active {
+          display: flex;
+          flex-direction: column-reverse;
+          direction: rtl;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: rgb(0 0 0 / 50%);
+        }
+        header nav .nav-links.active li a {
+          padding: 15px;
+          color: white;
+        }
+        header nav ul li {
+          font-size: 1.5rem;
+        }
+        .brand {
+          width: 100px;
+        }
+        .brand span {
+          font-size: 0.6rem;
+        }
+        #about .container {
+          width: 90%;
+        }
+        #about .container p {
+          font-size: 1.2rem;
+        }
+        .partners-values-grid {
+        grid-template-columns: 1fr 1fr !important; 
+        justify-items: center !important; /* التوسيط الأفقي لكل عنصر داخل عموده */
+    align-items: center !important;
+        }
+        .partner-card {
+          width: 150px;
+          height: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-content">
+          <i id="toggle-menu" class="fa-solid fa-bars toggle-menu"></i>
+          <ul id="navLinks" class="nav-links">
+            <li><a href="#contact">اتصل بنا</a></li>
+            <li><a href="#partners">شركائنا</a></li>
+            <li><a href="#projects">مشروعتنا</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li>
+              <a href="./khirmisr.html">الرئيسية</a>
+            </li>
+          </ul>
+          <div class="img-logo">
+            <div class="title">
+              <div>جمعية خير مصر للتنمية الشاملة</div>
+              <div>مشهرة برقم 10321 لسنة 2016</div>
+            </div>
+            <div class="image">
+              <a href="./khirmisr.html"
+                ><img
+                  src="./images/WhatsApp Image 2026-06-14 at 7.05.30 PM.jpeg"
+                  alt="خير مصر"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div class="brand">
+      <span>خير مصر</span>
+      <div class="logo">
+        <img
+          src="./images/WhatsApp Image 2026-06-14 at 7.05.30 PM.jpeg"
+          alt="خير مصر"
+          width="100%"
+        />
+      </div>
+    </div>
+    <section id="about">
+      <div class="container">
+        <h1 style="color: white; text-align: center; margin-top: 100px">
+          من نحن
+        </h1>
+        <p>
+          خير مصر للتنميه الشاملة تم تأسيسها في 2016 وبإشراف من وزارة التضامن
+          الاجتماعي بجمهورية مصر العربية من خلال قانون 84 لسنة 2002 وتم توفيق
+          اوضاعها طبقا لقانون 149 لسنة 2019 .وذلك بهدف العمل على المشاركة في وضع
+          حجر التأسيس لتطوير وتنمية الوطن وخاصة بعد ثورتي 25 يناير 2011 و30 -6
+          -2013 التي غيرت المفهوم في أنماط وأولويات المهام التي لابد وأن نعمل
+          فيها جميعا لنحقق الارتقاء للوطن ولن يكون الارتقاء الا من خلال العمل
+          على تنمية سن النشأ وتمكين المرأة والشباب
+        </p>
+      </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <h1 style="color: white; text-align: center; margin-top: 100px">
+          خدماتنا
+        </h1>
+        <div class="mvpfi-values-grid">
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">↗</div>
+            <h3>أولاً: ميدان الخدمات الثقافية والعلمية والدينية</h3>
+            <p>
+              إقامة الندوات والمحاضرات الثقافية والدينية لتوعية الأعضاء
+              المشتركين بالجمعية ولأهالى المنطقة.
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">▣</div>
+            <h3>ثانياً: ميدان المساعدات الإجتماعية</h3>
+            <p>
+              تقديم المساعدات المادية والعينية فى المناسبات أو بصفة دورية أو
+              شهرية
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">◎</div>
+            <h3>ثالثاً: ميدان رعاية الأسرة</h3>
+            <p>
+              إقامة مراكز التدريب المهنى للسيدات والفتيات والبنين على الحرف
+              المهنية إقامة معارض الأسر المنتجة الدائمة والمؤقتة
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">◈</div>
+            <h3>رابعاً: ميدان تنظيم الأسرة</h3>
+            <p>
+              إقامة الندوات وعمل الملصقات وتوعية الجماهير عن طريق الوسائل
+              السمعية والبصرية بالصحة الإنجابية
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">↗</div>
+            <h3>خامساً: ميدان التنمية الإقتصادية لزيادة دخل الأسرة</h3>
+            <p>
+              إقامة المشروعات لتشغيل الخريجين الجدد. إقامة مشروعات الحرفيين
+              لتدريب الأفراد من أجل المعونة فى المعيشة والعمل على زيادة دخل
+              الأسرة
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">▣</div>
+            <h3>سادساً: ميدان رعاية الطفولة والأمومة</h3>
+            <p>
+              إنشاء دور الحضانة<br />
+              إنشاء مكتبات للأطفال <br />
+              إنشاء دور لرعاية الأيتام وخدمة الرعاية البديلة
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">◎</div>
+            <h3>سابعاً: رعاية الفئات الخاصة والمعوقين</h3>
+            <p>
+              إقامة مراكز للتثقيف الفكرى<br />تقديم كافة الخدمات الإجتماعية
+              والثقافية والعلمية والرعاية الصحية لأصحاب هذه الفئة
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">◈</div>
+            <h3>ثامناً: ميدان حماية البيئة والمحافظة عليها</h3>
+            <p>
+              إقامة الندوات والمحاضرات والمؤتمرات والبرامج الخاصة بتوعية
+              المواطنين بكيفية المحافظة على البيئة
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">↗</div>
+            <h3>تاسعاً: ميدان الصداقة بين الشعوب</h3>
+            <p>
+              تقديم كافة الأنشطة التى تتم للتعرف بالدول الأخرى والتى من شأنها
+              تقوية العلاقات الثقافية والإجتماعية بين الدول وتبادل الوفود
+              والزيارات والثقافات والخبرات
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">▣</div>
+            <h3>عاشراً: ميدان التنظيم والإدارة</h3>
+            <p>
+              تقديم البرامج والأنشطة والدورات التدريبية للتعرف على أساليب
+              الإدارة الحديثة والتنمية الإدارية.<br />
+              توعية الجماهير والأعضاء بكيفية إقامة دراسات الجدوى والتسويق وكيفية
+              إعداد الهياكل الإدارية.
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">◎</div>
+            <h3>حادي عشر: ميدان حماية المستهلك</h3>
+            <p>
+              العمل على رفع جودة الصناعة المصرية للمنافسة فى الأسواق العالمية
+              ولرفع شعار " صنع فى مصر"
+            </p>
+          </div>
+          <div class="mvpfi-card">
+            <div class="mvpfi-card-icon">◈</div>
+            <h3>ثاني عشر: ميدان التوعية بالحقوق الدستورية والقانونية</h3>
+            <p>
+              نشر الوعى القانونى للمواطنين لدى الجهات المختلفة <br />إصدار
+              النشرات والكتيبات القانونية بأجور رمزي
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="container">
+        <h1 style="color: white; text-align: center; margin-top: 100px">
+          مشروعتنا
+        </h1>
+        <div class="projects-values-grid">
+          <div class="project-card">
+            <img
+              src="./images/team2.jpeg"
+              alt=""
+              width="100%"
+              height="100%"
+              class="white"
+              style="border-radius: 12px"
+            />
+          </div>
+          <div class="project-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-16 at 5.32.02 AM (1).jpeg"
+              alt=""
+              width="100%"
+              height="100%"
+              class="white"
+              style="border-radius: 12px"
+            />
+          </div>
+          <div class="project-card">
+            <img
+              src="./images/team.jpeg"
+              alt=""
+              width="100%"
+              height="100%"
+              class="white"
+              style="border-radius: 12px"
+            />
+          </div>
+          <div class="project-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-16 at 5.32.02 AM.jpeg"
+              alt=""
+              width="100%"
+              height="100%"
+              class="white"
+              style="border-radius: 12px"
+            />
+          </div>
+          <div class="project-card">
+            <img
+              src="./images/team1.jpeg"
+              alt=""
+              width="100%"
+              height="100%"
+              class="white"
+              style="border-radius: 12px"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="partners">
+      <div class="container">
+        <h1 style="color: white; text-align: center; margin-top: 100px">
+          شركائنا
+        </h1>
+        <div class="partners-values-grid">
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.12 PM (3).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 10.30.25 PM.jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px; margin-right: 3px;"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.11 PM.jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.12 PM (2).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.09 PM (2).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card" style="position: relative;">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.09 PM.jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px; position: absolute; bottom: 30px;"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.09 PM (3).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px; margin-right: 17px;"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.11 PM (2).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.09 PM (1).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.11 PM (3).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+                    <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.12 PM (1).jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+          <div class="partner-card">
+            <img
+              src="./images/WhatsApp Image 2026-06-17 at 6.18.12 PM.jpeg"
+              alt=""
+              class="white"
+              style="border-radius: 12px"
+              width="100%"
+            />
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container">
+        <h1 style="color: white; text-align: center; margin-top: 100px">
+          اتصل بنا
+        </h1>
+        <div class="social">
+          <a href="tel:201142922235" class="phone-btn">
+            <i class="fa-solid fa-phone-flip"></i>
+            إتصل بنا الآن
+          </a>
+          <a
+            href="https://wa.me/201553562235?text=مرحباً%20أريد%20الاستفسار"
+            class="whatsapp-btn"
+            target="_blank"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+            تواصل معنا عبر واتساب
+          </a>
+          <a href="#" onclick="openGmail(event)" class="gmail-btn">
+            <i class="fa-solid fa-envelope"></i>
+            تواصل معنا عبر البريد الإلكتروني
+          </a>
+          <a
+            href="https://www.facebook.com/share/1BhHxGpuaW/"
+            class="facebook-btn"
+            target="_blank"
+          >
+            <i class="fa-brands fa-facebook"></i>
+            تواصل معنا عبر الفيس بوك
+          </a>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="footer">
+        <p>جمعية مشهرة برقم <span>10321</span> لسنة 2016 &copy;</p>
+      </div>
+    </footer>
+    <script>
+      const toggleMenu = document.getElementById("toggle-menu");
+      const navLinks = document.getElementById("navLinks");
+
+      // إضافة حدث عند الضغط على الأيقونة
+      toggleMenu.addEventListener("click", () => {
+        // إذا كان الكلاس active موجودًا سيقوم بحذفه، وإذا لم يكن موجودًا سيقوم بإضافته
+        navLinks.classList.toggle("active");
+        event.stopPropagation();
+      });
+      document.addEventListener("click", () => {
+        // إذا كان الكلاس active موجودًا سيقوم بحذفه، وإذا لم يكن موجودًا سيقوم بإضافته
+        navLinks.classList.remove("active");
+      });
+      function openGmail(event) {
+        event.preventDefault(); // منع السلوك الافتراضي
+
+        const email = "kheirmisr1@gmail.com";
+        const subject = encodeURIComponent("إستفسار عن الخدمات");
+        const body = encodeURIComponent("مرحباً فريق العمل،\n");
+
+        // فحص ما إذا كان المستخدم يفتح الموقع من هاتف أو تابلت
+        const isMobile =
+          /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+            navigator.userAgent,
+          );
+
+        if (isMobile) {
+          // إذا كان هاتف: افتح تطبيق البريد الافتراضي فوراً
+          window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        } else {
+          // إذا كان كمبيوتر: افتح موقع Gmail في المتصفح مباشرة في تبويب جديد
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`;
+          window.open(gmailUrl, "_blank");
+        }
+      }
+    </script>
+  </body>
+</html>
